@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  DRAFT, NOT PUBLISHED. The 2-minute cleaner form for hillcountrycleaning.co/join (Dec 18 2026).
+
+  HOOKUP, in order:
+  1. In the Formspree account the site already uses, make a NEW form named "HCC Cleaner Applications".
+     Do NOT reuse the quote form. The lead poller reads mail titled "New submission from HCC Quote Requests"
+     and would quote every applicant as a customer. A separate form name keeps them apart.
+     (Not Netlify Forms: on an older free Netlify plan, passing 100 entries can pause every site on the account.)
+  2. Put the new form's id in FORM_ID below. Until then the button only says the form is not open yet.
+  3. Copy this file to the site repo as join.html, look at it on a phone, then push main (Netlify publishes it).
+     Leave it out of the customer menu. Remove the noindex line if it should show up in Google.
+  4. Put https://hillcountrycleaning.co/join in config.json as "form_link"
+     (~/Documents/EmpireData/hiring/config.json).
+  5. Answers reach the machine as files in ~/Documents/EmpireData/hiring/inbox/ (JSON, or the saved text of the
+     Formspree email). Still to wire: a small step that uses .scripts/gmail_imap.py to read mail titled
+     "New submission from HCC Cleaner Applications" and drop each one there. Then `hiring.py run` does the rest.
+  6. Send one made-up entry through and check it with `hiring.py run` and `hiring.py next`.
+
+  Field names match FORM_KEYS in .scripts/hiring/hiring.py. Change both together.
+  Left out on purpose: age, family, health, nationality, immigration, criminal history. Checkr sends its own
+  separate consent form later; ticking "OK with a background check" here is not that consent.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clean with us | Hill Country Cleaning Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a365d;--ink:#22303f;--soft:#5b6b7b;--line:#cfd8e1;--bg:#f6f8fa;--ok:#1f6f4a;--bad:#a52a2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+h1{font:400 34px/1.15 "DM Serif Display",Georgia,serif;color:var(--navy);margin:0 0 10px}
+.lead{margin:0 0 8px}.facts{margin:0 0 26px;padding-left:20px;color:var(--soft)}
+fieldset,.q{border:0;margin:0 0 24px;padding:0}
+legend,.q>label{display:block;font-weight:600;margin-bottom:8px;padding:0}
+.hint{font-weight:400;color:var(--soft);font-size:15px;display:block}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pick{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;margin-bottom:8px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.pick input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px}
+th,td{padding:6px;text-align:center;border-bottom:1px solid #e6ebf0}th[scope=row]{text-align:left;padding-left:12px}
+td label{display:flex;justify-content:center;align-items:center;min-height:40px}td input{width:22px;height:22px;accent-color:var(--navy)}
+:focus-visible{outline:3px solid #7aa7dc;outline-offset:2px}
+button{width:100%;font:600 18px "DM Sans",sans-serif;padding:15px;border:0;border-radius:8px;background:var(--navy);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+#msg{margin-top:14px;font-weight:600}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.small{font-size:14px;color:var(--soft)}.trap{position:absolute;left:-9999px}
+@media(max-width:440px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Clean homes with us</h1>
+<p class="lead">We're looking for a few more great house cleaners around Buda, Kyle and South Austin. This takes about 2 minutes.</p>
+<ul class="facts">
+  <li>We find the clients and handle the booking. You do the cleaning.</li>
+  <li>You work as an independent contractor and choose which jobs you take.</li>
+  <li>You see the pay for each job before you say yes.</li>
+</ul>
+
+<form id="f" novalidate>
+<div class="two">
+  <div class="q"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+  <div class="q"><label for="phone">Cell number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+  <div class="q"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  <div class="q"><label for="zip">Home zip code</label><input id="zip" name="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></div>
+</div>
+
+<div class="q"><label for="years">How long have you cleaned homes for pay?</label>
+<select id="years" name="years" required><option value="">Choose one</option><option value="0">I haven't yet</option><option value="under 1">Less than a year</option><option value="1-2">1 to 2 years</option><option value="3-4">3 to 4 years</option><option value="5+">5 years or more</option></select></div>
+
+<fieldset><legend>What kinds of cleaning have you done? <span class="hint">Pick all that fit.</span></legend>
+<label class="pick"><input type="checkbox" name="work_types" value="standard">Regular house cleaning</label>
+<label class="pick"><input type="checkbox" name="work_types" value="deep">Deep cleaning</label>
+<label class="pick"><input type="checkbox" name="work_types" value="move_out">Move-in or move-out cleaning</label>
+<label class="pick"><input type="checkbox" name="work_types" value="airbnb">Airbnb or vacation rentals</label>
+<label class="pick"><input type="checkbox" name="work_types" value="commercial">Offices, hotels or stores</label></fieldset>
+
+<fieldset data-req><legend>Do you have a reliable way to get to each home?</legend>
+<label class="pick"><input type="radio" name="transport" value="yes">Yes</label>
+<label class="pick"><input type="radio" name="transport" value="no">Not right now</label></fieldset>
+
+<fieldset data-req><legend>Do you have your own cleaning supplies and vacuum?</legend>
+<label class="pick"><input type="radio" name="supplies" value="yes">Yes</label>
+<label class="pick"><input type="radio" name="supplies" value="some">Some of it</label>
+<label class="pick"><input type="radio" name="supplies" value="no">No</label></fieldset>
+
+<fieldset><legend>When are you usually open to take jobs? <span class="hint">Check every time that works most weeks.</span></legend>
+<table><thead><tr><td></td><th scope="col">Morning</th><th scope="col">Afternoon</th></tr></thead><tbody id="days"></tbody></table></fieldset>
+
+<div class="q"><label for="max_drive">How far are you happy to drive to a job?</label>
+<select id="max_drive" name="max_drive" required><option value="">Choose one</option><option value="20">Up to 20 minutes</option><option value="30">Up to 30 minutes</option><option value="45">Up to 45 minutes</option><option value="60">An hour or more</option></select></div>
+
+<fieldset data-req><legend>We spend the money to find each client, so they stay clients of Hill Country Cleaning. If one wants to book again, it goes through us. Are you comfortable with that?</legend>
+<label class="pick"><input type="radio" name="our_clients" value="yes">Yes, completely</label>
+<label class="pick"><input type="radio" name="our_clients" value="questions">I have questions</label></fieldset>
+
+<fieldset data-req><legend>We pay a set amount for each job, and you see it before you say yes. Does that work for you?</legend>
+<label class="pick"><input type="radio" name="pay_model" value="yes">Yes</label>
+<label class="pick"><input type="radio" name="pay_model" value="questions">I have questions</label></fieldset>
+
+<fieldset data-req><legend>Are you okay with a background check before your first job? <span class="hint">We pay for it. The company that runs it will ask for your permission separately.</span></legend>
+<label class="pick"><input type="radio" name="bg_check" value="yes">Yes</label>
+<label class="pick"><input type="radio" name="bg_check" value="no">No</label></fieldset>
+
+<fieldset data-req><legend>Our cleaners carry their own liability insurance. Which fits you?</legend>
+<label class="pick"><input type="radio" name="insurance" value="have">I have it already</label>
+<label class="pick"><input type="radio" name="insurance" value="willing">I don't, but I'm willing to get it</label>
+<label class="pick"><input type="radio" name="insurance" value="questions">I have questions</label>
+<label class="pick"><input type="radio" name="insurance" value="no">I don't want to get it</label></fieldset>
+
+<div class="q"><label for="bathroom">How do you clean a bathroom, start to finish? <span class="hint">Two or three sentences is plenty. Spelling doesn't matter, y puede escribir en español.</span></label>
+<textarea id="bathroom" name="bathroom" rows="4" required></textarea></div>
+
+<div class="two">
+  <div class="q"><label for="reference_name">Someone you've cleaned for <span class="hint">Optional. Please ask them first.</span></label><input id="reference_name" name="reference_name" type="text"></div>
+  <div class="q"><label for="reference_phone">Their phone <span class="hint">Optional</span></label><input id="reference_phone" name="reference_phone" type="tel"></div>
+</div>
+
+<label class="pick"><input type="checkbox" name="sms_ok" value="yes">Yes, you can text me about this application.</label>
+<p class="small">If you leave that box empty, we'll email you. Message frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to cancel. <a href="/privacy-policy">Privacy Policy</a> &amp; <a href="/terms-of-service">Terms</a>.</p>
+<div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit">Send it</button>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+</main>
+<script>
+var FORM_ID = '';   // the NEW Formspree form, never the quote form
+
+document.getElementById('days').innerHTML = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function (d) {
+  return '<tr><th scope="row">' + d + '</th>' + ['am','pm'].map(function (h) {
+    return '<td><label><input type="checkbox" name="windows" value="' + d.toLowerCase() + '_' + h + '" aria-label="' + d + (h === 'am' ? ' morning' : ' afternoon') + '"></label></td>';
+  }).join('') + '</tr>';
+}).join('');
+
+var f = document.getElementById('f'), msg = document.getElementById('msg');
+function say(t, c) { msg.textContent = t; msg.className = c; }
+function collect() {
+  var d = new FormData(f), o = { form_complete: 'yes', source: new URLSearchParams(location.search).get('from') || 'form' };
+  d.forEach(function (v, k) { o[k] = String(v).trim(); });
+  o.work_types = d.getAll('work_types').join(', ');
+  o.windows = d.getAll('windows').join(', ');
+  return o;
+}
+function problem() {
+  var bad = Array.from(f.querySelectorAll('[required]')).find(function (e) { return !e.value.trim(); });
+  if (!bad) bad = Array.from(f.querySelectorAll('[data-req]')).find(function (e) { return !e.querySelector(':checked'); });
+  if (bad) return [bad, 'One question still needs an answer.'];
+  if (f.phone.value.replace(/\D/g, '').replace(/^1/, '').length !== 10) return [f.phone, 'Please check your cell number.'];
+  if (!/^\d{5}$/.test(f.zip.value.trim())) return [f.zip, 'Please check your zip code.'];
+  return null;
+}
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var p = problem();
+  if (p) { say(p[1], 'bad'); (p[0].matches('fieldset') ? p[0].querySelector('input') : p[0]).focus(); return; }
+  if (!FORM_ID) { say('This form is not open yet.', 'bad'); return; }
+  var b = f.querySelector('button'); b.disabled = true; say('Sending...', '');
+  fetch('https://formspree.io/f/' + FORM_ID, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(collect()) })
+    .then(function (r) { if (!r.ok) throw 0; f.innerHTML = '<p class="ok"><strong>Got it, thank you!</strong> We read every one of these and will get back to you either way.</p>'; scrollTo(0, 0); })
+    .catch(function () { b.disabled = false; say("That didn't go through. Please try once more, or call (512) 825-4772.", 'bad'); });
+});
+</script>
+</body>
+</html>
